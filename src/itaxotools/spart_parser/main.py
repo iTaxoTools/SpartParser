@@ -266,6 +266,15 @@ class Spart:
                 k = spartitionsTags[k]
             self.spartDict["spartitions"][str(spartitionNumber)][k] = v
 
+    def addSpartitionData(self, label: str, **kwargs) -> None:
+        """Adds extra information for the given spartition"""
+        for spartition in self.spartDict["spartitions"].keys():
+            if not self.spartDict["spartitions"][spartition]["label"] == label:
+                continue
+            for k, v in kwargs.items():
+                self.spartDict["spartitions"][spartition][k] = v
+            return
+
     def addSubset(self, spartition: str, subsetLabel: str, **kwargs) -> None:
         """Add a new subset to the given spartition. Extra information
         (score, taxon name etc.) is passed as keyword arguments."""
