@@ -669,7 +669,7 @@ class SpartParserXML:
         element.clear()
 
     def parseProjectDate(self, element):
-        self.spartDict["date"] = element.text
+        self.spartDict["date"] = (element.text or "").strip()
         element.clear()
 
     def parseIndividuals(self):
@@ -799,7 +799,7 @@ class SpartParserXML:
         ] = analysis
 
     def parseConcordanceDate(self, element, spartition, concordance):
-        date = datetime.fromisoformat(element.text)
+        date = datetime.fromisoformat((element.text or "").strip())
         self.spartDict["spartitions"][spartition]["concordances"][concordance][
             "date"
         ] = date
